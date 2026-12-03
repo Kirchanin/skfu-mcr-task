@@ -107,7 +107,13 @@ export const patchObj = (obj, updates) => {
 */
 
 export const deleteItem = (arr, item) => {
-
+    const result = []
+    for(let i=0; i < arr.length; i++){
+        if (arr[i] != item){
+            result.push(arr[i])
+        }
+    }
+    return result
 }
 
 /*
@@ -115,7 +121,11 @@ export const deleteItem = (arr, item) => {
 */
 
 export const multiplyByTwo = (arr) => {
-
+    const result = []
+    for(let i=0; i < arr.length; i++){
+        result.push(arr[i] * 2)
+    }
+    return result
 }
 
 /*
@@ -130,7 +140,30 @@ export const multiplyByTwo = (arr) => {
 */
 
 export const getAssessments = (arr) => {
-    return arr.length
+        const result = {}
+
+    for (let i = 0; i < arr.length; i++) {
+        const count = arr[i]
+        let grade
+
+        if (count === 10) {
+            grade = 5
+        } else if (count >= 8) {
+            grade = 4
+        } else if (count >= 5) {
+            grade = 3
+        } else {
+            grade = 2
+        }
+
+        if (result[grade] === undefined) {
+            result[grade] = 1
+        } else {
+            result[grade] = result[grade] + 1
+        }
+    }
+
+    return result
 }
 
 /*
@@ -141,11 +174,25 @@ export const getAssessments = (arr) => {
 */
 
 export const hasBoolean = (arr) => {
-
+    for(let i=0; i < arr.length; i++){
+        if (typeof arr[i] == "boolean"){
+            return true
+        }
+    }
+    return false
 }
 
 export const isStringArray = (arr) => {
+    if (arr.length === 0) {
+        return false
+    }
 
+    for (let i = 0; i < arr.length; i++) {
+        if (typeof arr[i] !== "string") {
+            return false
+        }
+    }
+    return true
 }
 
 /*
@@ -158,7 +205,22 @@ export const isStringArray = (arr) => {
 */
 
 export const return2007 = (str) => {
+   const chars = str.toLowerCase().split("")
 
+    const result = chars.reduce((acc, char, index) => {
+        if (char === "в") {
+            char = "ф"
+        }
+
+        if (index % 2 === 0) {
+            char = char.toUpperCase()
+        }
+
+        acc.push(char)
+        return acc
+    }, [])
+
+    return result.join("") + ":*"
 }
 
 
